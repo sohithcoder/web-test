@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Navayuga Family Restaurant</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">Navayuga <span>Admin</span></a>
+    <button class="btn btn-outline btn-sm" id="logoutBtn" style="display:none">Logout</button>
+  </div>
+</header>
+
+<section id="loginView" style="min-height:70vh;display:flex;align-items:center">
+  <div class="container" style="max-width:420px">
+    <form class="form-grid" id="loginForm" style="background:#fff;padding:32px;border-radius:14px;box-shadow:var(--shadow)">
+      <h3 style="text-align:center;color:var(--red)">Admin Login</h3>
+      <input type="password" id="adminPass" placeholder="Admin Password" required>
+      <button class="btn btn-primary" type="submit">Login</button>
+      <p style="font-size:.78rem;color:#999;text-align:center">Default password: navayuga2026 (change after first login)</p>
+    </form>
+  </div>
+</section>
+
+<section id="dashView" style="display:none;padding-top:24px">
+  <div class="container">
+    <h2 class="section-title" style="text-align:left;font-size:1.6rem">Dashboard</h2>
+    <div class="admin-tabs" id="adminTabs">
+      <button class="admin-tab active" data-panel="specials">Today's Special</button>
+      <button class="admin-tab" data-panel="menu">Menu</button>
+      <button class="admin-tab" data-panel="gallery">Gallery</button>
+      <button class="admin-tab" data-panel="reviews">Reviews</button>
+      <button class="admin-tab" data-panel="leads">Leads &amp; Greetings</button>
+      <button class="admin-tab" data-panel="loyalty">Loyalty / Birthdays</button>
+      <button class="admin-tab" data-panel="feedback">Feedback</button>
+      <button class="admin-tab" data-panel="settings">Settings</button>
+    </div>
+
+    <div class="admin-panel active" id="panel-specials">
+      <h3>Today's Special Management</h3>
+      <form id="specialForm" class="form-grid" style="max-width:none;grid-template-columns:2fr 1fr 2fr auto;align-items:end">
+        <input type="text" id="spName" placeholder="Item name" required>
+        <input type="number" id="spPrice" placeholder="Price ₹" min="1" required>
+        <input type="text" id="spDesc" placeholder="Short description">
+        <button class="btn btn-primary btn-sm" type="submit">Add Special</button>
+      </form>
+      <table style="margin-top:18px"><thead><tr><th>Item</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="specialRows"></tbody></table>
+    </div>
+
+    <div class="admin-panel" id="panel-menu">
+      <h3>Menu Management</h3>
+      <select id="menuCatSelect" style="max-width:320px;margin-bottom:14px"></select>
+      <form id="menuItemForm" class="form-grid" style="max-width:none;grid-template-columns:3fr 1fr auto;align-items:end">
+        <input type="text" id="miName" placeholder="New item name" required>
+        <input type="number" id="miPrice" placeholder="Price ₹" min="1" required>
+        <button class="btn btn-primary btn-sm" type="submit">Add Item</button>
+      </form>
+      <table style="margin-top:18px"><thead><tr><th>Item</th><th>Price (₹)</th><th>Actions</th></tr></thead><tbody id="menuRows"></tbody></table>
+      <p style="font-size:.8rem;color:#999;margin-top:10px">Edit a price and click Save. Use Reset to restore the original menu.</p>
+      <button class="btn btn-outline btn-sm" id="menuReset" style="margin-top:8px">Reset Menu to Default</button>
+    </div>
+
+    <div class="admin-panel" id="panel-gallery">
+      <h3>Gallery Management</h3>
+      <form id="galleryForm" class="form-grid" style="max-width:none;grid-template-columns:3fr 2fr auto;align-items:end">
+        <input type="url" id="gUrl" placeholder="Image URL (https://...)" required>
+        <input type="text" id="gAlt" placeholder="Caption / alt text" required>
+        <button class="btn btn-primary btn-sm" type="submit">Add Photo</button>
+      </form>
+      <div class="gallery-grid" id="adminGallery" style="margin-top:18px"></div>
+    </div>
+
+    <div class="admin-panel" id="panel-reviews">
+      <h3>Reviews Management</h3>
+      <table><thead><tr><th>Name</th><th>Rating</th><th>Review</th><th>Status</th><th>Actions</th></tr></thead><tbody id="reviewRows"></tbody></table>
+    </div>
+
+    <div class="admin-panel" id="panel-leads">
+      <h3>Leads &amp; Festival WhatsApp Greetings</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+        <select id="festivalSelect" style="max-width:240px">
+          <option value="Sankranti">Sankranti</option>
+          <option value="Ugadi">Ugadi</option>
+          <option value="Diwali">Diwali</option>
+          <option value="New Year">New Year</option>
+          <option value="Christmas">Christmas</option>
+        </select>
+        <button class="btn btn-outline btn-sm" id="leadsExport">Export Leads CSV</button>
+      </div>
+      <table><thead><tr><th>Name</th><th>Phone</th><th>Birthday</th><th>Joined</th><th>Greeting</th></tr></thead><tbody id="leadRows"></tbody></table>
+    </div>
+
+    <div class="admin-panel" id="panel-loyalty">
+      <h3>Loyalty Program - Birthday Discounts</h3>
+      <p style="font-size:.9rem;color:#777;margin-bottom:14px">Upcoming birthdays in the next 30 days. Offer: <strong>“Happy Birthday! Enjoy 10% OFF on your takeaway order.”</strong></p>
+      <button class="btn btn-outline btn-sm" id="bdayExport" style="margin-bottom:14px">Export Birthday List CSV</button>
+      <table><thead><tr><th>Name</th><th>Phone</th><th>Birthday</th><th>Days Away</th><th>Coupon</th></tr></thead><tbody id="bdayRows"></tbody></table>
+    </div>
+
+    <div class="admin-panel" id="panel-feedback">
+      <h3>Feedback Management</h3>
+      <button class="btn btn-outline btn-sm" id="fbExport" style="margin-bottom:14px">Export Feedback CSV</button>
+      <table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Rating</th><th>Feedback</th><th>Status</th><th>Actions</th></tr></thead><tbody id="feedbackRows"></tbody></table>
+    </div>
+
+    <div class="admin-panel" id="panel-settings">
+      <h3>Settings</h3>
+      <form id="passForm" class="form-grid" style="max-width:420px;margin:0">
+        <label>Change Admin Password</label>
+        <input type="password" id="newPass" placeholder="New password (min 8 chars)" minlength="8" required>
+        <button class="btn btn-primary btn-sm" type="submit">Update Password</button>
+      </form>
+      <p style="font-size:.8rem;color:#999;margin-top:14px">Note: this demo dashboard stores data in this browser (localStorage). For multi-device admin access, connect a backend or GitLab-hosted data source.</p>
+    </div>
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

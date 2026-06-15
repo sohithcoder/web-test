@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navayuga Family Restaurant | Best Family Takeaway Restaurant in Eluru</title>
+<meta name="description" content="Navayuga Family Restaurant - the best family restaurant in Eluru for takeaway. Famous chicken biryani, mutton, prawns, tandoori & fried rice. Order on WhatsApp. Open daily.">
+<meta name="keywords" content="Best Family Restaurant in Eluru, Takeaway Restaurant in Eluru, Biryani Restaurant Eluru, Chicken Biryani Eluru, Family Food Restaurant Eluru">
+<meta property="og:title" content="Navayuga Family Restaurant | Authentic Family Dining Flavors in Eluru">
+<meta property="og:description" content="Freshly prepared delicious meals available for takeaway every day. Biryani, tandoori, mutton, prawns & more. Order on WhatsApp.">
+<meta property="og:type" content="restaurant">
+<meta property="og:image" content="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1200&q=75">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Navayuga Family Restaurant","image":"https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1200&q=75","servesCuisine":["Indian","Biryani","Tandoori","Chinese"],"priceRange":"\u20b9\u20b9","address":{"@type":"PostalAddress","streetAddress":"Janapoojitha Estates Rd, Powerpet","addressLocality":"Eluru","addressRegion":"Andhra Pradesh","postalCode":"534006","addressCountry":"IN"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.0","reviewCount":"120"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"19:00","closes":"23:00"}]}
+</script>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">Navayuga <span>Family Restaurant</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#specials">Today's Special</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="menu.html#preorder" class="btn btn-primary btn-sm">Pre-Order</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badges">
+        <span class="badge">★★★★☆ 4.0 Rating</span>
+        <span class="badge">🥡 Takeaway Available</span>
+        <span class="badge">🕒 Open Daily</span>
+      </div>
+      <h1>Authentic Family Dining <em>Flavors in Eluru</em></h1>
+      <p>Freshly Prepared Delicious Meals Available for Takeaway Every Day</p>
+      <div class="hero-cta">
+        <a href="menu.html" class="btn btn-primary">View Menu</a>
+        <a href="#" class="btn btn-wa wa-order-link">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About <span>Navayuga</span></h2>
+    <p class="section-sub">A trusted family restaurant serving quality food in Eluru</p>
+    <div class="about-grid">
+      <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=900&q=70" alt="Delicious food at Navayuga Family Restaurant" loading="lazy">
+      <div>
+        <p>Navayuga Family Restaurant is a trusted name in Eluru, loved by families, software employees, working professionals and students alike. Every dish is freshly prepared with carefully selected ingredients, authentic spices and an uncompromising focus on <strong>taste and hygiene</strong>.</p>
+        <p style="margin-top:12px">We are a <strong>takeaway-only</strong> restaurant, designed for your convenience. Pre-order on WhatsApp, pick a time, and your hot, delicious meal is packed and ready when you arrive.</p>
+        <div class="about-feats">
+          <div class="feat"><span>✔</span> Fresh Daily Preparation</div>
+          <div class="feat"><span>✔</span> Strict Hygiene Standards</div>
+          <div class="feat"><span>✔</span> Quick Takeaway Pickup</div>
+          <div class="feat"><span>✔</span> Family Pack Portions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specials" id="specials">
+  <div class="container">
+    <h2 class="section-title">Today's <span>Special</span></h2>
+    <p class="section-sub">Chef's hand-picked dishes of the day</p>
+    <div class="special-grid" id="specialGrid"></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <h2 class="section-title">Photo <span>Gallery</span></h2>
+    <p class="section-sub">A taste of what awaits you</p>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section id="reviews" style="background:#fff3e0">
+  <div class="container">
+    <h2 class="section-title">Customer <span>Reviews</span></h2>
+    <p class="section-sub">What Eluru says about us</p>
+    <div class="review-grid" id="reviewGrid"></div>
+    <form class="form-grid" id="reviewForm">
+      <h3 style="text-align:center;color:var(--red)">Share Your Experience</h3>
+      <input type="text" id="rvName" placeholder="Your Name" required>
+      <select id="rvRating" required>
+        <option value="">Rating</option>
+        <option value="5">★★★★★ Excellent</option>
+        <option value="4">★★★★☆ Very Good</option>
+        <option value="3">★★★☆☆ Good</option>
+        <option value="2">★★☆☆☆ Fair</option>
+        <option value="1">★☆☆☆☆ Poor</option>
+      </select>
+      <textarea id="rvText" rows="3" placeholder="Your review" required></textarea>
+      <button class="btn btn-primary" type="submit">Submit Review</button>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Find <span>Us</span></h2>
+    <p class="section-sub">Janapoojitha Estates Rd, Powerpet, Eluru, Andhra Pradesh 534006</p>
+    <div class="map-wrap">
+      <iframe loading="lazy" title="Navayuga Family Restaurant location" src="https://www.google.com/maps?q=Navayuga%20Family%20Restaurant%2C%20Janapoojitha%20Estates%20Rd%2C%20Powerpet%2C%20Eluru%2C%20Andhra%20Pradesh%20534006&output=embed"></iframe>
+    </div>
+    <div class="map-btns">
+      <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Navayuga%20Family%20Restaurant%2C%20Powerpet%2C%20Eluru%2C%20Andhra%20Pradesh%20534006">Get Directions</a>
+      <a class="btn btn-outline" id="callBtn" href="#">Call</a>
+      <a class="btn btn-wa wa-order-link" href="#">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="feedback" style="background:#fff3e0">
+  <div class="container">
+    <h2 class="section-title">Customer <span>Feedback</span></h2>
+    <p class="section-sub">Help us serve you better</p>
+    <form class="form-grid" id="feedbackForm">
+      <input type="text" id="fbName" placeholder="Your Name" required>
+      <input type="tel" id="fbPhone" placeholder="Phone Number" pattern="[0-9+ ]{10,15}" required>
+      <select id="fbRating" required>
+        <option value="">Rating</option>
+        <option value="5">5 - Excellent</option><option value="4">4 - Very Good</option>
+        <option value="3">3 - Good</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option>
+      </select>
+      <textarea id="fbText" rows="3" placeholder="Your feedback" required></textarea>
+      <button class="btn btn-primary" type="submit">Send Feedback</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Navayuga Family Restaurant</h4>
+        <p>Authentic family dining flavors in Eluru. Takeaway only - fresh, hot and ready for pickup.</p>
+      </div>
+      <div>
+        <h4>Opening Hours</h4>
+        <p>Open Every Day</p>
+        <p>Lunch: 11:00 AM - 4:00 PM</p>
+        <p>Dinner: 7:00 PM - 11:00 PM</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Janapoojitha Estates Rd, Powerpet,<br>Eluru, Andhra Pradesh 534006</p>
+        <p><a href="#" id="footerCall">Call Us</a> | <a href="#" class="wa-order-link">WhatsApp</a></p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="menu.html">Full Menu</a></p>
+        <p><a href="menu.html#preorder">Pre-Order Pickup</a></p>
+        <p><a href="admin.html">Admin</a></p>
+      </div>
+    </div>
+    <p class="copy">&copy; 2026 Navayuga Family Restaurant, Eluru. All rights reserved. | Takeaway Only</p>
+  </div>
+</footer>
+
+<a href="#" class="wa-float wa-order-link" aria-label="Order on WhatsApp">💬</a>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="lbClose">&times;</button>
+  <img id="lbImg" src="" alt="Gallery preview">
+</div>
+
+<div class="popup-overlay" id="leadPopup">
+  <div class="popup">
+    <button class="close" id="leadClose">&times;</button>
+    <h3>Get Exclusive Festival Offers &amp; Birthday Discounts</h3>
+    <p style="font-size:.9rem;color:#777">Join the Navayuga family - we'll send you festival greetings and a birthday treat!</p>
+    <form id="leadForm">
+      <input type="text" id="leadName" placeholder="Your Name" required>
+      <input type="tel" id="leadPhone" placeholder="Phone Number" pattern="[0-9+ ]{10,15}" required>
+      <label for="leadBday" style="text-align:left">Your Birthday</label>
+      <input type="date" id="leadBday" required>
+      <button class="btn btn-primary" type="submit">Claim My Offers</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
